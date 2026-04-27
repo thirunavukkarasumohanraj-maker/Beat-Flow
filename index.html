@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎵 Music Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <section class="sidebar-panel playlist-panel">
+        <div class="sidebar-header">
+          <h2>Playlist</h2>
+          <div class="playlist-tabs" id="playlist-tabs">
+            <button type="button" data-category="all" class="tab active">All songs</button>
+            <button type="button" data-category="chill" class="tab">Chill</button>
+            <button type="button" data-category="vibes" class="tab">Vibes</button>
+          </div>
+          <div class="playlist-actions">
+            <button id="create-playlist-btn" class="control-btn">+ Create playlist</button>
+          </div>
+          <div class="search-group">
+            <label for="search-songs">Search songs</label>
+            <input id="search-songs" type="search" placeholder="Search by title or artist" />
+          </div>
+        </div>
+        <ul id="playlist"></ul>
+      </section>
+
+      <section class="sidebar-panel favorites-panel">
+        <div class="sidebar-header">
+          <h2>Favorites</h2>
+        </div>
+        <ul id="favorites-list"></ul>
+      </section>
+    </aside>
+
+    <main class="player-card">
+      <div class="player-header">
+        <h1>Music Player Pro</h1>
+        <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark light theme">🌙</button>
+      </div>
+      <div class="album-cover">
+        <img id="album-art" src="" alt="Album art" />
+      </div>
+      <div class="track-info">
+        <div class="track-meta">
+          <span class="track-title">Loading...</span>
+          <span class="track-artist">Select a song</span>
+        </div>
+        <div class="time-info">
+          <span id="current-time">0:00</span>
+          <span id="total-duration">0:00</span>
+        </div>
+      </div>
+      <div class="mini-player">
+        <img id="mini-art" src="" alt="Now playing thumbnail" />
+        <div class="mini-meta">
+          <span class="mini-title">Ready to play</span>
+          <span class="mini-status">Idle</span>
+        </div>
+        <div class="equalizer" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <input type="range" id="progress-bar" min="0" max="100" value="0" />
+      </div>
+
+      <div class="utility-controls">
+        <button id="shuffle-btn" class="control-btn">Shuffle</button>
+        <button id="repeat-btn" class="control-btn">Repeat: Off</button>
+        <button id="playlist-action-btn" class="control-btn hidden">Add to playlist</button>
+      </div>
+
+      <div class="volume-group">
+        <label for="volume-slider">Volume</label>
+        <input id="volume-slider" type="range" min="0" max="100" value="70" />
+      </div>
+
+      <div class="controls">
+        <button id="prev-btn" class="control-btn">Previous</button>
+        <button id="play-pause-btn" class="control-btn play">Play</button>
+        <button id="next-btn" class="control-btn">Next</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="spinner"></div>
+    <span>Loading song...</span>
+  </div>
+
+  <div class="modal-overlay hidden" id="playlist-modal">
+    <div class="modal">
+      <h2>Create playlist</h2>
+      <input id="playlist-name-input" type="text" placeholder="Playlist name" />
+      <div class="modal-actions">
+        <button id="save-playlist-btn" class="control-btn play">Create</button>
+        <button id="cancel-playlist-btn" class="control-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
